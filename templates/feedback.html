@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form | Server-Side Validation</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h1 class="h3 text-center fw-bold text-primary mb-4">Submit Your Feedback</h1>
+
+                        <!-- Server-side Success & Error Flash Messages -->
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, msg in messages %}
+                                    <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} py-2" role="alert">
+                                        {{ msg }}
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        <form method="POST" action="{{ url_for('feedback') }}" novalidate>
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-semibold">Full Name *</label>
+                                <input type="text" id="name" name="name" class="form-control"
+                                       value="{{ form_data.name }}" placeholder="Enter your name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control"
+                                       value="{{ form_data.email }}" placeholder="you@example.com" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="message" class="form-label fw-semibold">Feedback Message *</label>
+                                <textarea id="message" name="message" rows="4" class="form-control"
+                                          placeholder="Write your feedback (min 10 characters)..." required>{{ form_data.message }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 fw-semibold">Send Feedback</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
